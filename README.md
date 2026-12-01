@@ -4,6 +4,26 @@ This is a Creative Product Design project featuring **CPD AI Persona-Ella**, an 
 
 **Learning goal:** design an AI's behavior by changing its surrounding application, instructions, and context — without retraining the underlying language model.
 
+## My implementation record
+
+This project was completed with AI-assisted coding using the following plan:
+
+1. Inspect the original stateless request flow in `src/index.js` and `public/app.js`.
+2. Design per-conversation memory using a browser-generated `conversationId`.
+3. Store each conversation's turns in a server-side `Map` and send the full selected history to Ella.
+4. Add validation, error rollback, and a delete endpoint for clearing a conversation.
+5. Test the memory logic, JavaScript syntax, server routes, and the live browser conversation.
+6. Commit the changes and push the finished project to GitHub.
+
+### Implementation and verification result
+
+- Added session memory in `src/memory.js` and connected it to `src/index.js`.
+- Updated `public/app.js` to send a unique conversation ID with each chat request.
+- Added `scripts/test-memory.js` and verified it with `npm run test:memory`.
+- Verified that Ella remembers the two-turn test: “I have a dog named Cookie” → “What is my dog's name?” → Cookie.
+- Confirmed that `.env` is ignored and no API key is included in the GitHub commit.
+- Published the source code to [Laya0425/ai-persona-2026-student-demo](https://github.com/Laya0425/ai-persona-2026-student-demo).
+
 ## Class challenges
 
 1. **Clone and run** this project on your own computer.
@@ -32,8 +52,8 @@ npm --version
 In VS Code, use **Source Control → Clone Repository**, paste the repository URL, and select a local folder. Or use the terminal:
 
 ~~~bash
-git clone https://github.com/Laya0425/cpd-ai-persona-ella.git
-cd cpd-ai-persona-ella
+git clone https://github.com/Laya0425/ai-persona-2026-student-demo.git
+cd ai-persona-2026-student-demo
 ~~~
 
 Open the cloned project folder in VS Code. If GitHub reports a permission error, confirm that your GitHub account has access to this private repository.
@@ -50,7 +70,7 @@ Make a copy of **.env.example** in the project root and name the copy **.env**. 
 
 ~~~dotenv
 OPENAI_API_KEY=your_actual_openai_api_key
-OPENAI_MODEL=gpt-5.6-luna
+OPENAI_MODEL=gpt-6-luna
 ~~~
 
 Use a model available to your API project if the configured model is not accessible. Never put your real API key in source files, screenshots, or GitHub commits. **.env is excluded by .gitignore**.
