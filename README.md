@@ -1,6 +1,6 @@
-# AI Persona 2026 — Student Demo
+# CPD AI Persona-Ella
 
-This is the student starter project for the Creative Product Design course. It includes a working AI Persona named **Ella**, an OpenAI Agent, a small Express server, and a browser-based chat interface.
+This is a Creative Product Design project featuring **CPD AI Persona-Ella**, an OpenAI Agent with session memory, a small Express server, and a browser-based chat interface.
 
 **Learning goal:** design an AI's behavior by changing its surrounding application, instructions, and context — without retraining the underlying language model.
 
@@ -32,8 +32,8 @@ npm --version
 In VS Code, use **Source Control → Clone Repository**, paste the repository URL, and select a local folder. Or use the terminal:
 
 ~~~bash
-git clone https://github.com/weichichien/ai-persona-2026-student-demo.git
-cd ai-persona-2026-student-demo
+git clone https://github.com/Laya0425/cpd-ai-persona-ella.git
+cd cpd-ai-persona-ella
 ~~~
 
 Open the cloned project folder in VS Code. If GitHub reports a permission error, confirm that your GitHub account has access to this private repository.
@@ -107,6 +107,17 @@ The original app intentionally has **no conversation memory**. The browser displ
 > User: What is my dog's name?
 
 Today, the second request does not automatically contain the first one. Your task is to use **Copilot, Codex, or another AI-assisted coding tool** to design and implement **session memory**: Ella should use previous turns in the **same conversation** when responding.
+
+### Implementation plan
+
+1. Ask the coding assistant to inspect `src/index.js` and `public/app.js`, identify why the server is stateless, and propose a session-memory design.
+2. Generate a unique `conversationId` in the browser for each open chat and include it with every `/api/chat` request.
+3. Store conversation turns on the server in a `Map` keyed by `conversationId`, so different browser conversations do not share one global history.
+4. Send the selected conversation's prior turns together with the new prompt to Ella, then save Ella's reply for the next turn.
+5. Add validation and failure handling so an invalid request is rejected and a failed model call does not leave a partial turn in memory.
+6. Test JavaScript syntax and the memory behavior, then manually verify the Cookie two-turn test in the browser.
+
+This first version intentionally keeps memory in server RAM. It lasts for the current server process and conversation, while persistent storage across restarts remains an optional extension.
 
 **Minimum acceptance criteria:**
 

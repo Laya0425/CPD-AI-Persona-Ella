@@ -26,6 +26,8 @@ const initialMessage = document.querySelector("#initialMessage");
 // "let" is used because their values will change later.
 let persona = null;
 let personaImage = "";
+// A fresh ID keeps this browser conversation separate from every other chat.
+const conversationId = crypto.randomUUID();
 
 // Move the conversation window to the newest message.
 function scrollToLatest() {
@@ -102,7 +104,7 @@ async function loadPersona() {
   personaImage = persona.image;
 
   // Fill the interface with data received from the Persona JSON on the server.
-  document.title = `AI Persona — ${persona.name}`;
+  document.title = `CPD AI Persona-Ella — ${persona.name}`;
   personaName.textContent = persona.name;
   personaMeta.textContent = `${persona.age} years old · ${persona.job}`;
   personaSummary.textContent = `${persona.personality}. Interests: ${persona.interests.join(", ")}.`;
@@ -150,7 +152,7 @@ async function submitPrompt() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ prompt }),
+      body: JSON.stringify({ prompt, conversationId }),
     });
 
     const data = await response.json();

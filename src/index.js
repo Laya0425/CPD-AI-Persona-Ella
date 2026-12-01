@@ -21,6 +21,13 @@ import { run } from "@openai/agents";
 
 // Import both the Persona data and the Agent built from that data.
 import { ellaAgent, persona } from "./agent.js";
+import {
+  addTurn,
+  buildAgentInput,
+  clearConversation,
+  getConversation,
+  removeLastTurn,
+} from "./memory.js";
 
 // The backend must have access to the API key before it can call OpenAI.
 // Notice that the key stays on the server and is never sent to the browser.
@@ -66,27 +73,50 @@ app.post("/api/chat", async (req, res) => {
   // Validate that req.body.prompt exists and is a string.
   // Optional chaining (?.) avoids an error if req.body is missing.
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
+  const conversationId = typeof req.body?.conversationId === "string"
+    ? req.body.conversationId.trim()
+    : "";
 
   if (!prompt) {
     return res.status(400).json({ error: "Prompt cannot be empty." });
   }
 
+  if (!/^[0-9a-f-]{36}$/i.test(conversationId)) {
+    return res.status(400).json({ error: "A valid conversation ID is required." });
+  }
+
   try {
-    // Run the Persona Agent using this one prompt as input.
-    // At this stage the demo is intentionally stateless: each request is
-    // independent and previous interview turns are not sent automatically.
-    const result = await run(ellaAgent, prompt);
+    // Save the new user turn before running the Agent so the complete history
+    // is included in the input. The history is isolated by conversationId.
+    addTurn(conversationId, "user", prompt);
+    const result = await run(ellaAgent, buildAgentInput(getConversation(conversationId)));
+
+    // Save Ella's answer so it can be used in the next request.
+    addTurn(conversationId, "assistant", result.finalOutput);
 
     // Send only the final text response back to the browser as JSON.
     return res.json({ response: result.finalOutput });
   } catch (error) {
+    // Do not leave a user turn behind if the model request failed.
+    removeLastTurn(conversationId);
     // Log the detailed error on the server, but return a simple message to the UI.
     console.error("Agent run failed:", error);
     return res.status(500).json({ error: "Agent request failed." });
   }
 });
 
+// DELETE /api/chat/:conversationId lets a client explicitly forget its session.
+app.delete("/api/chat/:conversationId", (req, res) => {
+  const { conversationId } = req.params;
+  if (!/^[0-9a-f-]{36}$/i.test(conversationId)) {
+    return res.status(400).json({ error: "A valid conversation ID is required." });
+  }
+
+  clearConversation(conversationId);
+  return res.status(204).end();
+});
+
 // Start listening for browser requests.
 app.listen(port, () => {
-  console.log(`AI Persona web service running at http://localhost:${port}`);
+  console.log(`CPD AI Persona-Ella running at http://localhost:${port}`);
 });
