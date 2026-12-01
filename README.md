@@ -22,7 +22,7 @@ This project was completed with AI-assisted coding using the following plan:
 - Added `scripts/test-memory.js` and verified it with `npm run test:memory`.
 - Verified that Ella remembers the two-turn test: “I have a dog named Cookie” → “What is my dog's name?” → Cookie.
 - Confirmed that `.env` is ignored and no API key is included in the GitHub commit.
-- Published the source code to [Laya0425/ai-persona-2026-student-demo](https://github.com/Laya0425/ai-persona-2026-student-demo).
+- Published the source code to [Laya0425/CPD-AI-Persona-Ella](https://github.com/Laya0425/CPD-AI-Persona-Ella).
 
 ## Class challenges
 
@@ -52,8 +52,8 @@ npm --version
 In VS Code, use **Source Control → Clone Repository**, paste the repository URL, and select a local folder. Or use the terminal:
 
 ~~~bash
-git clone https://github.com/Laya0425/ai-persona-2026-student-demo.git
-cd ai-persona-2026-student-demo
+git clone https://github.com/Laya0425/CPD-AI-Persona-Ella.git
+cd CPD-AI-Persona-Ella
 ~~~
 
 Open the cloned project folder in VS Code. If GitHub reports a permission error, confirm that your GitHub account has access to this private repository.
